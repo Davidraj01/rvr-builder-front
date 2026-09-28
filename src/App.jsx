@@ -78,9 +78,10 @@ function QuotePopup({ onClose }) {
     const email = data.get("popupEmail");
     const project = data.get("popupProject");
 
-    const subject = `Free Quote Request - ${name}`;
-    const body = `Name: ${name}\nMobile: ${phone}\nEmail: ${email}\nProject Requirement: ${project}`;
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const message = `New Free Quote Request - RVR Builders\n\nName: ${name}\nMobile: ${phone}\nEmail: ${email}\nProject Requirement: ${project}`;
+    const whatsappUrl = `https://wa.me/${CONTACT.phoneRaw}?text=${encodeURIComponent(message)}`;
+
+    window.open(whatsappUrl, "_blank");
     form.reset();
     onClose();
   }
@@ -227,7 +228,7 @@ function SectionHeading({ eyebrow, title, text, light=false }) {
 
 function Home() {
   return <>
-    <section className="hero">
+    <section className="hero" style={{ backgroundImage: `url(${siteExterior})` }}>
       <div className="hero-overlay"/>
       <div className="container hero-content">
         <span className="eyebrow">CONSTRUCTION • INTERIORS</span>
@@ -728,10 +729,10 @@ function Contact() {
     const location = data.get("location");
     const message = data.get("message");
 
-    const subject = `New Enquiry from ${name} - ${projectType}`;
-    const body = `Name: ${name}\nPhone: ${phone}\nEmail: ${email}\nProject Type: ${projectType}\nProject Location: ${location}\n\nMessage:\n${message}`;
+    const whatsappMessage = `New Enquiry - RVR Builders\n\nName: ${name}\nPhone: ${phone}\nEmail: ${email}\nProject Type: ${projectType}\nProject Location: ${location}\n\nMessage:\n${message}`;
+    const whatsappUrl = `https://wa.me/${CONTACT.phoneRaw}?text=${encodeURIComponent(whatsappMessage)}`;
 
-    window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(whatsappUrl, "_blank");
     form.reset();
   }
 
